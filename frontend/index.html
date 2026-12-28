@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perpustakaan — Codelab Modul 6</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>Perpustakaan</h1>
+        <p class="subtitle">Frontend JavaScript murni → REST API Laravel (Codelab Modul 6)</p>
+      </div>
+      <div id="session-info" class="session-info" hidden>
+        <span>Masuk sebagai <strong id="session-name"></strong></span>
+        <button type="button" id="logout-btn" class="btn btn-ghost">Keluar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <!-- ============ KOLOM KIRI: AUTENTIKASI + FORM TAMBAH BUKU ============ -->
+    <aside class="sidebar">
+      <!-- Kartu login/daftar: tampil jika belum ada token -->
+      <section id="auth-card" class="card">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab active" data-tab="login">Masuk</button>
+          <button type="button" class="tab" data-tab="register">Daftar</button>
+        </div>
+        <p class="hint">POST /api/books dilindungi JWT (Modul 5), jadi login dulu sebelum menambah buku.</p>
+
+        <form id="login-form" novalidate>
+          <div class="form-alert" data-alert hidden></div>
+          <label>Email
+            <input type="email" name="email" autocomplete="email" />
+            <small class="field-error" data-error-for="email"></small>
+          </label>
+          <label>Password
+            <input type="password" name="password" autocomplete="current-password" />
+            <small class="field-error" data-error-for="password"></small>
+          </label>
+          <button type="submit" class="btn btn-primary">Masuk</button>
+        </form>
+
+        <form id="register-form" novalidate hidden>
+          <div class="form-alert" data-alert hidden></div>
+          <label>Nama
+            <input type="text" name="name" autocomplete="name" />
+            <small class="field-error" data-error-for="name"></small>
+          </label>
+          <label>Email
+            <input type="email" name="email" autocomplete="email" />
+            <small class="field-error" data-error-for="email"></small>
+          </label>
+          <label>Password <span class="muted">(min. 8 karakter)</span>
+            <input type="password" name="password" autocomplete="new-password" />
+            <small class="field-error" data-error-for="password"></small>
+          </label>
+          <label>Konfirmasi Password
+            <input type="password" name="password_confirmation" autocomplete="new-password" />
+          </label>
+          <button type="submit" class="btn btn-primary">Daftar &amp; Masuk</button>
+        </form>
+      </section>
+
+      <!-- Form tambah buku (POST /api/books) -->
+      <section class="card">
+        <h2>Tambah Buku</h2>
+        <!-- novalidate: validasi dilakukan oleh Laravel (422), bukan oleh browser -->
+        <form id="book-form" novalidate>
+          <div class="form-alert" data-alert hidden></div>
+          <label>Judul
+            <input type="text" name="title" placeholder="Contoh: Dasar Pemrograman Web" />
+            <small class="field-error" data-error-for="title"></small>
+          </label>
+          <label>Penulis
+            <input type="text" name="author" placeholder="Contoh: Tim Praktikum" />
+            <small class="field-error" data-error-for="author"></small>
+          </label>
+          <label>Cover <span class="muted">(JPG/PNG/WEBP, maks. 2 MB)</span>
+            <input type="file" name="file_path" accept="image/jpeg,image/png,image/webp" />
+            <small class="field-error" data-error-for="file_path"></small>
+          </label>
+          <button type="submit" class="btn btn-primary" id="book-submit">Simpan Buku</button>
+        </form>
+      </section>
+    </aside>
+
+    <!-- ============ KOLOM KANAN: KATALOG (GET /api/books) ============ -->
+    <section class="catalog">
+      <div class="catalog-head">
+        <h2>Katalog Buku</h2>
+        <button type="button" id="refresh-btn" class="btn btn-ghost">Muat ulang</button>
+      </div>
+
+      <div id="catalog-status" class="status" role="status" aria-live="polite"></div>
+      <div id="book-list" class="book-grid"></div>
+      <nav id="pagination" class="pagination" hidden>
+        <button type="button" class="btn btn-ghost" data-page="prev">‹ Sebelumnya</button>
+        <span id="page-info"></span>
+        <button type="button" class="btn btn-ghost" data-page="next">Berikutnya ›</button>
+      </nav>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Urutan penting: config (base URL) → helper API → logika halaman -->
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
